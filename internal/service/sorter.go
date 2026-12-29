@@ -28,7 +28,8 @@ type Sorter struct {
 }
 
 func SorterServiceNew(config *config.Config, fix bool, workers int) (*Sorter, error) {
-	regexPattern := fmt.Sprintf(`(?s)((?:%s))(\s*=\s*)`+`(?:((["])(.*?)(["]))|((['])(.*?)([']))|(([`+"`"+`])(.*?)([`+"`"+`])))`, strings.Join(config.ClassAttributes, "|"))
+	// Match a complete attribute name, not the "class" suffix in :class or data-class.
+	regexPattern := fmt.Sprintf(`(?s)(?:^|[ \t\r\n\f])((?:%s))(\s*=\s*)`+`(?:((["])(.*?)(["]))|((['])(.*?)([']))|(([`+"`"+`])(.*?)([`+"`"+`])))`, strings.Join(config.ClassAttributes, "|"))
 
 	classAttributesRegex, err := regexp.Compile(regexPattern)
 	if err != nil {
